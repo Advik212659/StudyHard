@@ -1,0 +1,43 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "display_name": {
+      "type": "string"
+    },
+    "class_level": {
+      "type": "string"
+    },
+    "board": {
+      "type": "string"
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "focus_topics": {
+      "type": "string"
+    },
+    "onboarding_complete": {
+      "type": "boolean",
+      "default": false
+    },
+    "streak_count": {
+      "type": "number",
+      "default": 0
+    },
+    "last_study_date": {
+      "type": "string"
+    },
+    "total_focus_minutes": {
+      "type": "number",
+      "default": 0
+    },
+    "reminders_enabled": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

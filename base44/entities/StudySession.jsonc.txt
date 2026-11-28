@@ -1,0 +1,80 @@
+{
+  "name": "StudySession",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string"
+    },
+    "minutes": {
+      "type": "number",
+      "default": 25
+    },
+    "session_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "focus",
+        "revision",
+        "test"
+      ],
+      "enumColors": [
+        "orange",
+        "green",
+        "purple"
+      ],
+      "default": "focus"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "minutes",
+    "session_date"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
