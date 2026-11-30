@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { Sparkles, Send, Lock, Loader2, ArrowUpRight } from "lucide-react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
@@ -25,8 +24,6 @@ const chips = [
 export default function BuddyChat({ compact = false }) {
   const { user } = useAuth();
   const { isPro } = usePlan();
-  const replyFn = useServerFn(buddyReply);
-  const quizFn = useServerFn(makeQuiz);
 
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
@@ -64,11 +61,9 @@ export default function BuddyChat({ compact = false }) {
     const next = [...messages, { role: "user", content: message }];
     setMessages(next);
     try {
-      const res = await replyFn({
-        data: {
-          message,
-          history: next.slice(-10).map((m) => ({ role: m.role, content: m.content })),
-        },
+      const res = await buddyReply({
+        message,
+        history: next.slice(-10).map((m) => ({ role: m.role, content: m.content })),
       });
       if (res.limited) {
         setRemaining(0);
@@ -97,7 +92,7 @@ export default function BuddyChat({ compact = false }) {
     setSending(true);
     setQuiz(null);
     try {
-      const res = await quizFn({ data: { subject: user?.subjects?.[0], count: 5 } });
+      const res = await makeQuiz({ subject: user?.subjects?.[0], count: 5 });
       if (res.limited) {
         setRemaining(0);
         setMessages((m) => [...m, { role: "assistant", content: "Your free messages for today are done. Upgrade to Pro to keep practising with me." }]);

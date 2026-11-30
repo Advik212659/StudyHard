@@ -42,7 +42,9 @@ export default defineConfig({
     }),
     // No inspector: a restarted dev server would race the old one for port 9229 and crash.
     cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
-    tanstackStart({ srcDirectory: "src" }),
+    // STATIC_BUILD=1 emits a client-only SPA bundle (dist/client/index.html + _redirects) for static
+    // hosts such as Render. The default build stays server-rendered for Base44 hosting.
+    tanstackStart({ srcDirectory: "src", ...(process.env.STATIC_BUILD ? { spa: { enabled: true } } : {}) }),
     react(),
   ],
 });

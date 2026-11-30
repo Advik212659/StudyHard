@@ -1,4 +1,5 @@
-import { Bell, Flame } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Bell, Flame, Settings } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { displayName } from "@/lib/study";
 
@@ -14,6 +15,13 @@ export default function MobileTopBar({ alerts = 0, onOpenAlerts }) {
       <span className="flex items-center gap-1 rounded-full bg-accent px-2.5 py-1.5 text-xs font-semibold text-accent-foreground">
         <Flame className="h-3.5 w-3.5 text-primary" /> {user?.streak_count || 0}
       </span>
+      <Link
+        to="/settings"
+        aria-label="Settings and profile"
+        className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground hover:bg-secondary"
+      >
+        <Settings className="h-[18px] w-[18px]" />
+      </Link>
       <button
         onClick={onOpenAlerts}
         aria-label="Study reminders"

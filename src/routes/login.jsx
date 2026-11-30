@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LoginPage } from "@/components/auth/LoginPage";
+import { LocalLoginPage } from "@/components/local-auth/LocalLoginPage";
 
-export const Route = createFileRoute("/login")({ ssr: false, component: LoginPage });
+export const Route = createFileRoute("/login")({ ssr: false, component: LocalLoginPage });

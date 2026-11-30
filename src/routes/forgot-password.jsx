@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ForgotPasswordPage } from "@/components/auth/ForgotPasswordPage";
+import { LocalResetPage } from "@/components/local-auth/LocalResetPage";
 
-export const Route = createFileRoute("/forgot-password")({ ssr: false, component: ForgotPasswordPage });
+export const Route = createFileRoute("/forgot-password")({ ssr: false, component: LocalResetPage });

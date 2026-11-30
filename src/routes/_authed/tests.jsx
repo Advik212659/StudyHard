@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { Loader2, Sparkles, ClipboardList, Play, Trophy, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
@@ -18,7 +17,6 @@ export const Route = createFileRoute("/_authed/tests")({
 function TestForm({ onCreated }) {
   const { user } = useAuth();
   const { isPro } = usePlan();
-  const generate = useServerFn(generateMockTest);
   const subjects = user?.subjects?.length ? user.subjects : ["Mathematics", "Science"];
   const [form, setForm] = useState({ subject: subjects[0], chapter: "", difficulty: "medium" });
   const [busy, setBusy] = useState(false);
@@ -32,7 +30,7 @@ function TestForm({ onCreated }) {
     }
     setBusy(true);
     try {
-      const res = await generate({ data: { subject: form.subject, chapter: form.chapter.trim(), difficulty: form.difficulty } });
+      const res = await generateMockTest({ subject: form.subject, chapter: form.chapter.trim(), difficulty: form.difficulty });
       if (res.proRequired) {
         toast.error("Custom mock tests are a Pro feature.");
         return;

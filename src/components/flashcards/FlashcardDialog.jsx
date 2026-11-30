@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { Loader2, Sparkles, PenLine } from "lucide-react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
@@ -12,7 +11,6 @@ export default function FlashcardDialog({ open, onOpenChange, onCreated, default
   const { user } = useAuth();
   const { isPro } = usePlan();
   const subjects = user?.subjects?.length ? user.subjects : ["Mathematics", "Science"];
-  const generate = useServerFn(makeFlashcards);
 
   const [mode, setMode] = useState("manual");
   const [form, setForm] = useState({ front: "", back: "", subject: defaultSubject || subjects[0], chapter: "" });
@@ -46,7 +44,7 @@ export default function FlashcardDialog({ open, onOpenChange, onCreated, default
   async function runAI() {
     setBusy(true);
     try {
-      const res = await generate({ data: { subject: ai.subject, chapter: ai.chapter.trim(), count: Number(ai.count) } });
+      const res = await makeFlashcards({ subject: ai.subject, chapter: ai.chapter.trim(), count: Number(ai.count) });
       if (res.proRequired) {
         toast.error("AI flashcards are a Pro feature.");
         return;

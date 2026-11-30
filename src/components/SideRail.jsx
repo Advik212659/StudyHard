@@ -61,7 +61,7 @@ export default function SideRail() {
           <p className="truncate text-sm font-semibold leading-tight">{name}</p>
           <p className="truncate text-xs text-muted-foreground">{isPro ? "Pro member" : "Free plan"}</p>
         </div>
-        <button onClick={logout} aria-label="Sign out" className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground">
+        <button onClick={() => logout()} aria-label="Sign out" className="grid h-9 w-9 place-items-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground">
           <LogOut className="h-4 w-4" />
         </button>
       </div>
