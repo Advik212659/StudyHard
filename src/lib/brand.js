@@ -1,4 +1,4 @@
-export const SITE_URL = "https://stud-bud-prime.base44.app";
+export const SITE_URL = "studyhard.onrender.com";
 
 export const SITE_TITLE = "StudyHard – AI Study Planner, Focus Timer & Homework Helper";
 

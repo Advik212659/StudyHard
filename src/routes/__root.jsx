@@ -3,12 +3,10 @@ import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
-import { Base44Scripts } from "base44:document";
 import { LOGO_URL, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, structuredData } from "@/lib/brand";
 import appCss from "@/index.css?url";
 
 export const Route = createRootRoute({
-  // Per-page <title>/meta come from each route's head(); this is the shared base.
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -22,8 +20,9 @@ export const Route = createRootRoute({
       { property: "og:image", content: LOGO_URL },
       { property: "og:site_name", content: "StudyHard" },
       { name: "twitter:card", content: "summary_large_image" },
+      // Paste your Google Search Console verification tag below when ready:
+      // { name: "google-site-verification", content: "YOUR_VERIFICATION_CODE" },
     ],
-    // No icon link: the platform adds the app's logo when serving.
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -47,7 +46,6 @@ function RootComponent() {
   );
 }
 
-// The document. There is no index.html: the server renders <html> from here.
 function RootDocument({ children }) {
   return (
     <html lang="en">
@@ -55,10 +53,8 @@ function RootDocument({ children }) {
         <HeadContent />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </head>
-      {/* data-react-root: the builder's preview bridge looks for #root and falls back to this. */}
       <body data-react-root="true">
-        {children}
-        <Base44Scripts />
+        <div id="root">{children}</div>
         <Scripts />
       </body>
     </html>
