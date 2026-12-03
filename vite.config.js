@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import base44 from "@base44/vite-plugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -34,12 +33,6 @@ const BROWSER_PREBUNDLE = [
 export default defineConfig({
   optimizeDeps: { include: [...PREBUNDLE, ...BROWSER_PREBUNDLE] },
   plugins: [
-    base44({
-      hmrNotifier: true,
-      navigationNotifier: true,
-      analyticsTracker: true,
-      visualEditAgent: true,
-    }),
     tanstackStart({
       srcDirectory: "src",
       spa: {

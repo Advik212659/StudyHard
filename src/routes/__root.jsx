@@ -54,7 +54,7 @@ function RootDocument({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </head>
       <body data-react-root="true">
-        <div id="root">{children}</div>
+        {children}
         <Scripts />
       </body>
     </html>
