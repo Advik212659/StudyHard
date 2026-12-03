@@ -20,8 +20,7 @@ export const Route = createRootRoute({
       { property: "og:image", content: LOGO_URL },
       { property: "og:site_name", content: "StudyHard" },
       { name: "twitter:card", content: "summary_large_image" },
-      // Paste your Google Search Console verification tag below when ready:
-      // { name: "google-site-verification", content: "YOUR_VERIFICATION_CODE" },
+      { name: "google-site-verification", content: "6GmtaQgcSdDIy8xxFQTL2Y6M6Bt5acfOnmjFzpMqG2o" },
     ],
     links: [
       { rel: "canonical", href: `${SITE_URL}/` },
