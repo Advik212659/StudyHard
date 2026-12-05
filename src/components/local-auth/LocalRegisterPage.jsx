@@ -1,14 +1,17 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import AuthShell from "@/components/local-auth/AuthShell";
 import PuzzleGate from "@/components/local-auth/PuzzleGate";
+import { useAuth } from "@/lib/AuthContext";
 import { signUp } from "@/lib/local/users";
 
 const field =
   "mt-1 min-h-11 w-full rounded-xl border border-border bg-card px-3 text-base outline-none focus:border-primary sm:text-sm";
 
 export function LocalRegisterPage() {
+  const { applyUser } = useAuth();
+  const navigate = useNavigate();
   const [step, setStep] = useState("form");
   const [form, setForm] = useState({ full_name: "", email: "", password: "", confirm: "" });
   const [error, setError] = useState("");
@@ -40,8 +43,11 @@ export function LocalRegisterPage() {
     setBusy(true);
     setError("");
     try {
-      await signUp({ email: form.email, password: form.password, full_name: form.full_name });
-      window.location.href = "/onboarding";
+      const created = await signUp({ email: form.email, password: form.password, full_name: form.full_name });
+      // Commit the new session and profile to context and storage before the route
+      // change, so the setup wizard renders the new student immediately.
+      applyUser(created);
+      navigate({ to: "/onboarding", replace: true });
     } catch (err) {
       setError(err.message || "Could not create your account.");
       setStep("form");

@@ -22,7 +22,7 @@ function Choice({ active, children, onClick }) {
 }
 
 export default function OnboardingFlow() {
-  const { user, refresh } = useAuth();
+  const { user, applyUser } = useAuth();
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [name, setName] = useState(user?.display_name || user?.full_name || "");
@@ -42,7 +42,7 @@ export default function OnboardingFlow() {
     setSaving(true);
     setError("");
     try {
-      await base44.auth.updateMe({
+      const updated = await base44.auth.updateMe({
         display_name: name.trim(),
         class_level: classLevel,
         board,
@@ -76,8 +76,10 @@ export default function OnboardingFlow() {
       });
       await base44.entities.StudyTask.bulkCreate(starter);
 
-      await refresh();
-      navigate({ to: "/dashboard" });
+      // The profile (onboarding_complete included) is committed to context and
+      // storage before the route change, so /dashboard renders on the first pass.
+      applyUser(updated);
+      navigate({ to: "/dashboard", replace: true });
     } catch (err) {
       setError(err?.message || "Could not save your details. Please try again.");
       setSaving(false);

@@ -1,4 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
+import { useRouter } from '@tanstack/react-router';
 import { base44 } from '@/api/base44Client';
 
 /**
@@ -25,15 +26,27 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
+  const router = useRouter();
+  const queryClient = router?.options?.context?.queryClient;
+
+  /**
+   * Publish the signed-in student to React state and to the router's auth query in
+   * the same tick. Sign-up, login and onboarding completion call this before they
+   * navigate, so the guard on the next screen already sees the new profile instead
+   * of the previous cached visitor (which is what left the screen blank).
+   */
+  const applyUser = (nextUser) => {
+    const value = nextUser || null;
+    setUser(nextUser);
+    queryClient?.setQueryData(authQuery.queryKey, { user: value, error: null });
+    return nextUser;
+  };
 
   const loadUser = async () => {
     try {
-      const nextUser = await base44.auth.me();
-      setUser(nextUser);
-      return nextUser;
+      return applyUser(await base44.auth.me());
     } catch (err) {
-      setUser(null);
-      return null;
+      return applyUser(null);
     }
   };
 
@@ -42,9 +55,9 @@ export const AuthProvider = ({ children }) => {
     (async () => {
       try {
         const nextUser = await base44.auth.me();
-        if (alive) setUser(nextUser);
+        if (alive) applyUser(nextUser);
       } catch (err) {
-        if (alive) setUser(null);
+        if (alive) applyUser(null);
       } finally {
         if (alive) setIsLoadingAuth(false);
       }
@@ -59,6 +72,7 @@ export const AuthProvider = ({ children }) => {
     isAuthenticated: !!user,
     isLoadingAuth,
     authError: null,
+    applyUser,
     refresh: loadUser,
     logout: () => {
       setUser(null);

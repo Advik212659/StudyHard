@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import AuthShell from "@/components/local-auth/AuthShell";
 import PuzzleGate from "@/components/local-auth/PuzzleGate";
+import { useAuth } from "@/lib/AuthContext";
 import { signIn, verifyCredentials } from "@/lib/local/users";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
@@ -10,6 +11,8 @@ const field =
   "mt-1 min-h-11 w-full rounded-xl border border-border bg-card px-3 text-base outline-none focus:border-primary sm:text-sm";
 
 export function LocalLoginPage() {
+  const { applyUser } = useAuth();
+  const navigate = useNavigate();
   const [step, setStep] = useState("form");
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
@@ -37,9 +40,11 @@ export function LocalLoginPage() {
     setBusy(true);
     setError("");
     try {
-      await signIn(form);
+      const signedIn = await signIn(form);
+      // Session first, navigation second: the dashboard guard then finds this student.
+      applyUser(signedIn);
       const target = safeReturnTo();
-      window.location.href = target === "/" ? "/dashboard" : target;
+      navigate({ href: target === "/" ? "/dashboard" : target, replace: true });
     } catch (err) {
       setError(err.message || "Could not sign you in.");
       setStep("form");
