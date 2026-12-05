@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Loader2 } from "lucide-react";
+import AppLoading from "@/components/AppLoading";
 import AuthShell from "@/components/local-auth/AuthShell";
 import PuzzleGate from "@/components/local-auth/PuzzleGate";
 import { useAuth } from "@/lib/AuthContext";
@@ -11,12 +12,22 @@ const field =
   "mt-1 min-h-11 w-full rounded-xl border border-border bg-card px-3 text-base outline-none focus:border-primary sm:text-sm";
 
 export function LocalLoginPage() {
-  const { applyUser } = useAuth();
+  const { applyUser, isLoadingAuth } = useAuth();
   const navigate = useNavigate();
   const [step, setStep] = useState("form");
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  // Never render an empty screen: while the session resolves, show a visible
+  // spinner; as soon as it resolves the form appears.
+  if (isLoadingAuth) {
+    return (
+      <div className="grid min-h-screen place-items-center bg-background">
+        <AppLoading label="Checking your session…" />
+      </div>
+    );
+  }
 
   async function submit(event) {
     event.preventDefault();

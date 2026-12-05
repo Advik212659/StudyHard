@@ -1,6 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { useRouter } from '@tanstack/react-router';
 import { base44 } from '@/api/base44Client';
+import { signOut } from '@/lib/local/users';
 
 /**
  * Session state, resolved from this browser's saved local account. The login
@@ -75,8 +76,18 @@ export const AuthProvider = ({ children }) => {
     applyUser,
     refresh: loadUser,
     logout: () => {
+      // Order matters: drop the stored session token, then React state and the
+      // router's cached visitor, and only then change route. /login therefore
+      // mounts already knowing nobody is signed in, instead of waiting on a stale
+      // profile and leaving an empty screen behind.
+      signOut();
       setUser(null);
-      base44.auth.logout('/login');
+      setIsLoadingAuth(false);
+      queryClient?.setQueryData(authQuery.queryKey, { user: null, error: null });
+      if (typeof window === 'undefined') return;
+      const fallback = () => window.location.assign('/login');
+      if (!router) return fallback();
+      router.navigate({ to: '/login', replace: true }).catch(fallback);
     },
     navigateToLogin: () => {
       if (typeof window === 'undefined') return;
